@@ -168,6 +168,7 @@ accept re-pairing as equivalent renewal evidence.
 | Sideloadly reopened in another signing mode | Return to Settings and select **Normal Install** again before starting. |
 | iOS reports **Untrusted Developer** | Complete the **VPN & Device Management** trust flow above while the device is online. |
 | `make rel-ipa` says the IPA already exists | Move only `.build/ipa/ResetRadar.ipa` aside, then rerun the command. |
+| Reset Radar reports that it can't open its data | Follow [Troubleshoot "Reset Radar Can't Open Its Data"](troubleshooting-cant-open-data.md). |
 | Pairing or shared data disappears after reinstall | Stop the renewal test and preserve the existing app and evidence. Do not change bundle IDs, App Groups, Keychain groups, or entitlements. |
 | The iPhone Watch app stays on **Installing** | Use the signed Watch scheme's direct Xcode run procedure above and retain the iPhone installation. |
 
