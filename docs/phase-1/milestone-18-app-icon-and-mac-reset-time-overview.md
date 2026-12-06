@@ -18,6 +18,7 @@ Give Reset Radar a simple abstract app icon across Apple platforms. Show the ful
 
 - [x] Export the hand-drawn icon to the existing Mac, iOS, and Watch catalog slots, and wire the localized one-line reset presentation into the Mac Window Details card.
 - [x] Review the Finder-resolved Mac icon, the iPhone and iPad launcher icons, and the Watch app launcher. The mark is recognizable at the smallest Mac slot (16 pt), fits the Watch mask, and has clear contrast in light and dark previews.
+- [x] Verify that the signed Release IPA at the default output path contains the updated iPhone, iPad, and Watch launcher icons.
 - [ ] Confirm the icon in the live Mac Dock.
 - [x] The Mac Reset Time row fits on one line at the narrowest supported detail-pane width in the preview. The full weekday and clock time are visible, including in a locale with longer weekday names.
 - [ ] Verify that live VoiceOver reads the Reset Time label and full value.
@@ -28,6 +29,8 @@ Give Reset Radar a simple abstract app icon across Apple platforms. Show the ful
 
 - On 2026-12-07, `make gate` passed on the host. The Mac suite passed 795 tests, the iPhone suite passed 589 and skipped its iPad-only split Home test, the iPad suite passed 590, and the Watch suite passed 495. Relay tests, type checking, and deployment dry run passed. After adding main-actor isolation to the new test, `make check-format lint test-mac` passed with 795 Mac tests and no warning from the test.
 - Source icon validation passed. Fresh signed Mac and iOS packages passed their bundle and icon checks, including the companion Watch icon in the IPA. The Mac and Watch source catalogs retain all required slots. The iOS and Watch icons are opaque 1024 px PNGs.
+- `make rel-ipa` preserved the existing `.build/ipa/ResetRadar.ipa`. Its extracted signature and companion bundle checks passed. The iPhone, iPad, and Watch `AppIcon` rendition digests and bundle references matched freshly compiled source catalogs. The standalone iPhone and iPad icon PNGs matched pixel for pixel after decoding.
+- The contribution gate rerun stopped with one iPad UI test failure. The test did not observe the invalid Pairing Package message in [ReaderHomeUITests.swift](../../ResetRadarUITests/ReaderHomeUITests.swift#L43). The Mac and iPhone suites passed, and `make test-watch relay-ci` passed separately.
 - Offscreen SwiftUI renders showed one-line reset values in English and German, a passed reset, and “Not reported” for an unknown reset. At 250 pt, the German row kept the complete absolute value and omitted the relative time. The Mac regression test verifies the full weekday and clock time for one instant in Los Angeles and Seoul across local midnight. Both standard and additional windows use the same reset row through `MacWindowDetailsCard`.
 - The system-resolved icon from the extracted signed Mac package and its compiled `AppIcon.icns` both showed the arc and dot at 16, 32, and 64 pt on light and dark backgrounds.
 - The iPhone 18 Pro Max and iPad Air 11-inch (M4) simulators showed the updated icon in the App Library. The iPhone also showed it in Spotlight. The Apple Watch Series 11 (42mm) simulator showed the mark within the circular launcher mask.
