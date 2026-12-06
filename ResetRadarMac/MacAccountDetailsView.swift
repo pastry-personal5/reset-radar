@@ -83,6 +83,7 @@ struct MacAccountDetailsView: View {
     let focusedWindow: AccountWindow.StandardWindow?
     @State private var editingAlias = false
     @State private var alias = ""
+    @State private var resetTimeZone = TimeZone.current
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { timeline in
@@ -109,7 +110,8 @@ struct MacAccountDetailsView: View {
                         MacWindowDetailsCard(
                             account: account, source: model.snapshot?.source(for: account.id),
                             detail: item, model: model, now: timeline.date,
-                            emphasized: item.id == focusedWindow.map { .standard($0) })
+                            emphasized: item.id == focusedWindow.map { .standard($0) },
+                            resetTimeZone: resetTimeZone)
                     }
                     provenance
                 }
@@ -120,6 +122,9 @@ struct MacAccountDetailsView: View {
         }
         .onAppear { alias = account.alias?.value ?? "" }
         .onChange(of: account.alias?.value) { _, value in alias = value ?? "" }
+        .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            resetTimeZone = .current
+        }
     }
 
     private func nextReset(in details: [MacDetailWindow], now: Date) -> NextReset? {
@@ -242,6 +247,7 @@ private struct MacWindowDetailsCard: View {
     @ObservedObject var model: HomeViewModel
     let now: Date
     let emphasized: Bool
+    let resetTimeZone: TimeZone
     @State private var remindersEnabled: Bool?
 
     private var display: MacAllowanceDisplay {
@@ -266,17 +272,7 @@ private struct MacWindowDetailsCard: View {
                 } else {
                     LabeledContent("Last Updated", value: "No reading")
                 }
-                if let resetsAt = detail.window?.resetsAt {
-                    LabeledContent("Reset Time") {
-                        VStack(alignment: .trailing) {
-                            Text(resetsAt, style: .relative)
-                            Text(resetsAt.formatted(date: .abbreviated, time: .shortened))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                } else {
-                    LabeledContent("Reset Time", value: "Not reported")
-                }
+                MacResetTimeRow(resetsAt: detail.window?.resetsAt, timeZone: resetTimeZone)
                 reminderToggle
                 Text(explanation)
                     .font(.callout)
@@ -360,5 +356,42 @@ private struct MacWindowDetailsCard: View {
     private var ringAccessibilityLabel: String {
         let value = display.percentageText ?? "No percentage available"
         return "\(account.effectiveDisplayLabel), \(detail.label), \(value), \(display.statusText)"
+    }
+}
+
+struct MacResetTimeRow: View {
+    @Environment(\.locale) private var locale
+    let resetsAt: Date?
+    let timeZone: TimeZone
+
+    var body: some View {
+        if let resetsAt {
+            let absolute = Self.absoluteTime(resetsAt, locale: locale, timeZone: timeZone)
+            let relative = Text(resetsAt, style: .relative)
+            LabeledContent("Reset Time") {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) {
+                        Text(absolute)
+                        Text(verbatim: "·")
+                        relative
+                    }
+                    .fixedSize(horizontal: true, vertical: false)
+                    Text(absolute)
+                        .minimumScaleFactor(0.85)
+                }
+                .lineLimit(1)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Reset Time")
+            .accessibilityValue(Text("\(absolute), \(relative)"))
+        } else {
+            LabeledContent("Reset Time", value: "Not reported")
+        }
+    }
+
+    static func absoluteTime(_ date: Date, locale: Locale, timeZone: TimeZone) -> String {
+        let format = Date.FormatStyle(locale: locale, timeZone: timeZone)
+            .weekday(.wide).month(.abbreviated).day().hour().minute()
+        return date.formatted(format)
     }
 }

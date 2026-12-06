@@ -6,6 +6,10 @@ Decisions and plan changes for Phase 1 that are not clear from commits.
 
 ## Entries
 
+- 2026-12-07 — Owner/Codex — Started P1-M18 from the implemented P1-M17 Account Details layout at the owner's direction while M17 verification remains open.
+
+- 2026-12-07 — Owner/Codex — Added [P1-M18](milestone-18-app-icon-and-mac-reset-time-overview.md) for a simple abstract app icon and a single-line Reset Time with a full weekday in Mac Account Details.
+
 - 2026-10-30 — Owner/Claude — Owner accepted P1-M10 (Codex adapter). The remaining checklist items are checked citing this acceptance, and the [overview](milestone-10-codex-adapter-overview.md) and [sequence](milestone-10-codex-adapter-sequence.md) move to `Done`. The deferred Codex update-notification observation stays with M12.
 - 2026-10-29 — Owner/Codex — Added a local signed Mac app packaging command to the active M17
   work. It produces a verified arm64-only zip for the existing manual installation flow, using

@@ -14,6 +14,26 @@ private actor RefreshRequestRecorder {
 
 @Suite("Mac main presentation")
 struct MacMainPresentationTests {
+    @MainActor
+    @Test func resetTimeUsesTheFullLocalWeekdayAndClockTime() throws {
+        let date = try #require(ISO8601DateFormatter().date(from: "2026-12-07T00:30:00Z"))
+        let losAngeles = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let seoul = try #require(TimeZone(identifier: "Asia/Seoul"))
+        let english = Locale(identifier: "en_US")
+        let west = MacResetTimeRow.absoluteTime(date, locale: english, timeZone: losAngeles)
+        let east = MacResetTimeRow.absoluteTime(date, locale: english, timeZone: seoul)
+
+        #expect(west.contains("Sunday"))
+        #expect(west.contains("4:30"))
+        #expect(east.contains("Monday"))
+        #expect(east.contains("9:30"))
+
+        let german = MacResetTimeRow.absoluteTime(
+            date, locale: Locale(identifier: "de_DE"), timeZone: seoul)
+        #expect(german.contains("Montag"))
+        #expect(german.contains("09:30"))
+    }
+
     private func accounts() throws -> [AccountMetadata] {
         let first = try #require(AccountID(data: Data(repeating: 0x31, count: AccountID.byteCount)))
         let second = try #require(

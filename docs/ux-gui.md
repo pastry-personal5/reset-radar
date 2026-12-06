@@ -8,11 +8,9 @@ This document defines the owner-approved interface behavior. Product scope is in
 
 ## App icon
 
-The iOS and iPadOS Home Screen icon is an original radar mark: two concentric reading rings,
-a sweep, and one highlighted reading dot on a dark background. The universal app uses the same
-icon on iPhone and iPad; the system supplies the rounded mask and appearance variations. The
-Apple Watch app uses a simplified, higher-contrast version of the same mark with circular-safe
-spacing for the system-applied Watch mask.
+The launcher icon is a single mint arc and dot on a flat dark-green field. Mac uses an inset,
+rounded tile. The iPhone, iPad, and Watch icons use a full-bleed field with the mark inside the
+system masks, including the Watch circle.
 
 ## First iPhone screen
 
@@ -94,6 +92,10 @@ The Mac uses a native Main Sidebar containing Home, Benefits, Community, Insight
 uses a split Account List and Account Details presentation equivalent to iPad. The leading list
 uses the same compact row content and localized natural order as iPhone; the trailing pane restores the last
 valid device-local selection or selects the first account. The other four destinations are empty.
+
+Each Window Details card shows the full localized weekday, date, and clock time in the Mac's
+current time zone on a single Reset Time line. The relative time follows when there is room.
+The row reads “Not reported” when the provider supplied no reset time.
 
 The small top-leading alias label is editable on Mac. Selecting it turns it into an inline editor; Sources Settings
 offers the same action. Saving publishes a metadata-only encrypted snapshot immediately, without

@@ -58,6 +58,8 @@ annual Apple Developer Program enrollment fee.
 
 Unreleased
 
+- Added a simple arc-and-dot app icon on Mac, iPhone, iPad, and Apple Watch.
+- Mac Account Details shows the local weekday, date, and reset time on one line.
 - Restored the Mac app icon and added Mac and Watch icon checks to packaging and installation.
 - Fixed a race that could forward old usage to Apple Watch during Forget Mac cleanup.
 - Alias edits can recover publication after an oversized snapshot when the updated snapshot fits.
