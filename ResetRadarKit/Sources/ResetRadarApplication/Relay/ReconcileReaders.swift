@@ -37,6 +37,13 @@ public struct RosterEntry: Sendable, Equatable {
     public var shortID: String { "ID " + String(readerID.hex.suffix(8)) }
 }
 
+extension [RosterEntry] {
+    /// Whether the relay has no place for another reader. Pending readers hold a place too.
+    public var fillsRelay: Bool {
+        count { $0.status != .missingOnRelay } >= PairReader.maximumReaders
+    }
+}
+
 public enum ReconcileReadersOutcome: Sendable, Equatable {
     case reconciled([RosterEntry])
     case failed(RelayOutcome)

@@ -25,6 +25,9 @@ public struct PairingOffer: Sendable, Equatable, CustomStringConvertible {
 /// Registers a pending reader, builds its package, and follows it to activation or expiry.
 /// Timers belong to the Mac driver, which calls `pollActivation` and `revokeIfExpired`.
 public actor PairReader {
+    /// Mirrors the relay's `READER_LIMIT`; the relay remains the authority.
+    public static let maximumReaders = 3
+
     private let publisher: any PublisherStore
     private let secrets: any SecretStore
     private let random: any SecretGenerator

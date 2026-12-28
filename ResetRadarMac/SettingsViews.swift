@@ -201,6 +201,7 @@ private struct RelaySettingsView: View {
                 Task { await devices.refresh() }
             }
         }
+        .onChange(of: devices.roster) { pairing.deviceListChanged() }
         .confirmationDialog(
             "Copying exposes pairing credentials to the system clipboard.",
             isPresented: $showCopyWarning
@@ -269,12 +270,17 @@ private struct RelaySettingsView: View {
 
     private var pairingSetup: some View {
         SettingsCard(title: "Pair an iPhone or iPad") {
-            Button("Pair an iPhone or iPad") { Task { await pairing.begin() } }
-            if let encoded = pairing.encodedPackage {
-                PairingCodeView(encoded: encoded)
-                if let code = pairing.confirmationCode {
-                    LabeledContent("Confirmation code", value: code)
+            if showsDeviceLimitWarning {
+                DeviceLimitWarning()
+            }
+            Button("Pair an iPhone or iPad") {
+                Task {
+                    await pairing.begin()
+                    if pairing.deviceLimitReached { await devices.refresh() }
                 }
+            }
+            if let encoded = pairing.encodedPackage {
+                PairingCodeView(encoded: encoded, confirmationCode: pairing.confirmationCode)
                 if let expiresAt = pairing.expiresAt {
                     LabeledContent("Expires") {
                         Text(expiresAt.formatted(date: .abbreviated, time: .shortened))
@@ -283,6 +289,12 @@ private struct RelaySettingsView: View {
                 Button("Copy pairing package…") { showCopyWarning = true }
             }
         }
+    }
+
+    /// The code on screen holds a place itself, so a full roster is expected while it is shown.
+    private var showsDeviceLimitWarning: Bool {
+        pairing.deviceLimitReached
+            || (pairing.encodedPackage == nil && devices.roster.fillsRelay)
     }
 
     private var pairedDevices: some View {
@@ -334,18 +346,6 @@ private struct RelaySettingsView: View {
         case .active: "Configured"
         case .destroyPending: "Destroy Pending"
         }
-    }
-}
-
-private struct PairingCodeView: View {
-    let encoded: String
-
-    var body: some View {
-        Image(nsImage: QRCode.image(for: encoded))
-            .interpolation(.none)
-            .resizable()
-            .frame(width: 180, height: 180)
-            .accessibilityLabel("Pairing QR code")
     }
 }
 

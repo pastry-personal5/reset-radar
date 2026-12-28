@@ -132,6 +132,11 @@ Code; Relay & Pairing separates relay setup, reader pairing, and paired devices;
 sections for product information, license, and owner-initiated GitHub feedback and support links.
 Diagnostics collection remains active without a Settings destination.
 
+The reader pairing card shows the Pairing Confirmation Code in very large digits to the right of the
+QR code. When the relay already holds its maximum of three devices, including codes awaiting
+pairing, the card warns that the limit is reached and directs the owner to revoke a device under
+Paired Devices.
+
 The Mac Main panes begin directly below the native title bar, without an extra top inset.
 
 Main and Settings share one Global Messages history. A pane at the bottom of each detail column,

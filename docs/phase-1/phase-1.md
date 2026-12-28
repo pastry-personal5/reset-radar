@@ -41,6 +41,7 @@ This file is the overall plan. Each milestone gets its own overview file before 
 | P1-M16 Watch | M14, M15 | WatchSync, Watch root | initial free-signed install and WatchConnectivity on reference paired devices; seven-day refresh at Phase 1 exit |
 | P1-M17 experience, pairing, and synchronization polish | M14, M15, M16 implementation handoff | Application, Transport, UI, iOS root, Mac root, Watch root | focused contract tests plus visual inspection at reference simulator destinations |
 | P1-M18 App icon and Mac Reset Time | M17 Account Details implementation | app icon catalogs, Mac Account Details | none |
+| P1-M19 GUI fixes | M17 and M18 GUI implementation | screens named in owner requests | none |
 
 M6, M7 and M8 can proceed in parallel after M5. The expanded M10 account-refresh scope starts
 after M7 and M8 and can run in parallel with M9. M11 preparation may proceed independently, but
@@ -179,3 +180,9 @@ semantics.
 Status: Active
 Goal: Ship an abstract app icon across Apple platforms and a single-line Reset Time with the full weekday in Mac Account Details.
 Plan: [overview](milestone-18-app-icon-and-mac-reset-time-overview.md), [implementation sequence](milestone-18-app-icon-and-mac-reset-time-architecture.md)
+
+### P1-M19: GUI fixes
+Status: Active
+Goal: Fix the GUI problems the owner reports.
+Plan: [overview](milestone-19-gui-fixes-overview.md), [implementation sequence](milestone-19-gui-fixes-architecture.md)
+Notes: Stays Active until the owner explicitly approves closing it.

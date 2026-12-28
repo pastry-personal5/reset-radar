@@ -6,6 +6,8 @@ Decisions and plan changes for Phase 1 that are not clear from commits.
 
 ## Entries
 
+- 2026-12-28 — Owner/Claude Code — Added [P1-M19](milestone-19-gui-fixes-overview.md) for owner-requested GUI fixes. It closes only with the owner's explicit approval.
+
 - 2026-12-28 — Owner/Claude Code — Added `make rel-install-iphone` (alias `make install-iphone`)
   and `make dev-install-iphone` at the owner's request: signed Release and Development builds
   installed directly on the paired iPhone with `devicectl`, as an alternative to Sideloadly.
