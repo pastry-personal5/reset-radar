@@ -14,3 +14,9 @@ relay/worker-configuration.d.ts
 
 default.profraw
 __pycache__/
+
+# Locally installed agent skills
+/.agents/skills/
+/.claude/skills/
+/.cursor/skills/
+/.windsurf/skills/
