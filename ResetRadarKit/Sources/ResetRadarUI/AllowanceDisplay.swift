@@ -24,6 +24,16 @@ public struct AllowanceDisplay: Equatable, Sendable {
         }
     }
 
+    /// For a surface that carries the reading itself, such as a Live Activity.
+    public init(
+        state: PresentationState, usedPercent: Double, fractionDigits: Int?, product: ProductID?
+    ) {
+        self.state = state
+        self.usedPercent = usedPercent
+        self.fractionDigits = fractionDigits
+        self.product = product
+    }
+
     public init(ring: AccountRingSummary, product: ProductID? = nil) {
         if case .window(let window) = ring.resolution {
             self.init(state: ring.presentation, window: window, product: product)

@@ -245,3 +245,10 @@ reset instants use stable global account number. Weekly windows never start Live
 widget or complication whose account was removed becomes unavailable until the owner chooses
 another account; it never silently retargets.
 
+On the Lock Screen and in the expanded Dynamic Island, the Reset Live Activity shows the Allowance
+Ring with Percentage Used, the alias, product, and window, and the countdown with the local reset
+clock time. The compact Dynamic Island shows a small ring with the percentage and the countdown; the
+minimal presentation shows the percentage inside the ring. A stale reading turns orange with a
+warning symbol. The Lock Screen and expanded presentations also show **Stale** and the time of the
+reading.
+
