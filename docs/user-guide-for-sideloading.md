@@ -50,6 +50,13 @@ This is a one-time setup for the Mac. Skip it when the untracked
 6. Run `Scripts/generate-project.sh` again. Confirm the iOS app, iOS widget, Watch app, and Watch
    widget all use that same team for Release. Do not commit `Local.xcconfig`.
 
+## Install directly without Sideloadly
+
+With signing configured and the iPhone connected and unlocked, run `make rel-install-iphone` to
+build and install Release in one step. If the app does not open, complete the trust step in
+[Install and trust the app](#4-install-and-trust-the-app). To use Sideloadly instead, continue with
+the IPA steps below.
+
 ## 2. Build the signed IPA
 
 From the repository root, run:

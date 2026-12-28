@@ -1,5 +1,6 @@
 .PHONY: help generate run dev-mac dev-iphone dev-ipad dev-watch rel-ipa rel-mac-package \
-	rel-mac-install format check-format lint check-imports check-mac-arch check-simulators \
+	rel-mac-install dev-install-iphone rel-install-iphone install-iphone \
+	format check-format lint check-imports check-mac-arch check-simulators \
 	test-scripts test-mac test-iphone test-ipad test-iphone-ipad test-watch test-apple \
 	relay-install relay-test relay-typecheck relay-dry-run relay-ci test gate
 
@@ -15,10 +16,12 @@ help:
 		'  dev-iphone        Build the iPhone app for the reference simulator' \
 		'  dev-ipad          Build the iPad app for the reference simulator' \
 		'  dev-watch         Build the Watch app for the reference simulator' \
+		'  dev-install-iphone  Install on the paired iPhone, or DEVICE=name' \
 		'Release artifacts (signed Release configuration)' \
 		'  rel-ipa           Create .build/ipa/ResetRadar.ipa if it is absent' \
 		'  rel-mac-package   Create .build/mac/ResetRadarMac.zip if it is absent' \
 		'  rel-mac-install   Build fresh and install to /Applications with the rr launcher' \
+		'  rel-install-iphone  Install on the paired iPhone, or DEVICE=name (alias: install-iphone)' \
 		'Formatting and checks' \
 		'  format            Format maintained Swift sources in place' \
 		'  check-format      Check Swift formatting' \
@@ -118,6 +121,15 @@ rel-mac-install: generate
 	trap 'rm -rf "$$workdir"' EXIT; \
 	COMMAND_TIMEOUT_SECONDS='$(COMMAND_TIMEOUT_SECONDS)' Scripts/package-mac-app.sh "$$workdir/ResetRadarMac.zip"; \
 	MAC_PACKAGE_PATH="$$workdir/ResetRadarMac.zip" Scripts/install-mac-app.sh
+
+# Make passes a DEVICE override to the script through the environment.
+dev-install-iphone: generate
+	@COMMAND_TIMEOUT_SECONDS='$(COMMAND_TIMEOUT_SECONDS)' Scripts/install-iphone-app.sh Development
+
+rel-install-iphone: generate
+	@COMMAND_TIMEOUT_SECONDS='$(COMMAND_TIMEOUT_SECONDS)' Scripts/install-iphone-app.sh Release
+
+install-iphone: rel-install-iphone
 
 format:
 	$(RUN_WITH_TIMEOUT) swift-format format --in-place --recursive $$(tr '\n' ' ' < Scripts/swift-roots.txt)

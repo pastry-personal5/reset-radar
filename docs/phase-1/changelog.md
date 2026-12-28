@@ -6,6 +6,10 @@ Decisions and plan changes for Phase 1 that are not clear from commits.
 
 ## Entries
 
+- 2026-12-28 — Owner/Claude Code — Added `make rel-install-iphone` (alias `make install-iphone`)
+  and `make dev-install-iphone` at the owner's request: signed Release and Development builds
+  installed directly on the paired iPhone with `devicectl`, as an alternative to Sideloadly.
+
 - 2026-12-07 — Owner/Codex — Started P1-M18 from the implemented P1-M17 Account Details layout at the owner's direction while M17 verification remains open.
 
 - 2026-12-07 — Owner/Codex — Added [P1-M18](milestone-18-app-icon-and-mac-reset-time-overview.md) for a simple abstract app icon and a single-line Reset Time with a full weekday in Mac Account Details.

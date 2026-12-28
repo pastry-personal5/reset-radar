@@ -24,6 +24,7 @@ Give Reset Radar a simple abstract app icon across Apple platforms. Show the ful
 - [ ] Verify that live VoiceOver reads the Reset Time label and full value.
 - [x] Verify the display for standard and additional windows, a passed reset, and a missing reset. Verify that changing the Mac time zone across midnight updates both the weekday and clock time for the same reported instant.
 - [x] Record visual and packaging evidence, pass the complete [contribution gate](../contribution-guide.md), and update the [GUI spec](../ux-gui.md) with the shipped design and Mac behavior.
+- [ ] At the owner's 2026-12-28 request, `make rel-install-iphone` (alias `make install-iphone`) and `make dev-install-iphone` build the signed Release and Development apps and install and launch them on the paired iPhone.
 
 ## Implementation evidence
 

@@ -75,6 +75,8 @@ make check-imports      # enforce the dependency rule
 make check-mac-arch     # build and inspect unsigned Release Mac binaries
 make rel-mac-package    # archive and package a signed Release Mac app
 make rel-mac-install    # install the Mac app and the rr launcher
+make rel-install-iphone # install signed Release on the paired iPhone (alias: install-iphone)
+make dev-install-iphone # install the Development build on the paired iPhone
 ```
 
 The relay exposes reproducible npm scripts for TypeScript checking, Workers Vitest tests, and a Wrangler deployment dry run that never contacts Cloudflare. Mac Release builds need an untracked `Config/Build/Local.xcconfig` copied from `Local.xcconfig.template`; Development builds and the gate do not. The architecture check makes an isolated unsigned Release build and verifies every Mach-O executable with `lipo`; it does not replace the signed Release scheme check. Do not run a real deployment until the synthetic-data procedure confirms Workers Free, disabled observability, and owner-present approval.
@@ -111,6 +113,15 @@ After configuring Release signing in the untracked `Config/Build/Local.xcconfig`
 requires, run `make rel-ipa` from the repository root. It creates the signed package at
 `.build/ipa/ResetRadar.ipa`; if that file already exists, the target preserves it. Remove or move
 that specific package before running the target again when a fresh export is required.
+
+With the same signing configuration, `make rel-install-iphone` (alias `make install-iphone`)
+builds the signed Release app with its widget and Watch app and installs it on the paired iPhone with
+`devicectl`, without Sideloadly or an IPA. `make dev-install-iphone` does the same for Development,
+enabling signing for that build only. Each replaces the other, because both use the same bundle
+identifier, but neither uninstalls first. Development keeps its own data and pairing, so pair it
+separately; reinstalling Release returns to the Release data. Either target sets aside this app's
+provisioning profiles that are over a day old so Xcode can issue new ones, and restores them if the
+build fails. Set `DEVICE` to a device name or UDID to choose between several iPhones.
 
 For the Mac collector, run `make rel-mac-package` with the same local Release-signing configuration.
 It archives the Release `ResetRadarMac.app`, verifies the app and embedded helper have matching
